@@ -1,2 +1,1 @@
-# resum
-Training data generation for the RESuM Genesis Project
+# Code for the RESuM Project
