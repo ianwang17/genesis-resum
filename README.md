@@ -7,5 +7,5 @@ apptainer build remage-custom.sif remage-custom.def
 ```
 Check that it worked with:
 ```
-apptainer exec ~/resum/remage-custom.sif remage --version
+apptainer exec remage-custom.sif remage --version
 ```
