@@ -50,7 +50,7 @@ Usage:
 pixi run python training-data/scripts/convert_index_to_space.py <output_from_step1.csv.gz> <voxel_length_in_mm>
 ```
 
-### Step 3: ``training-data/scripts/submit_fromfile.sh```
+### Step 3: ```training-data/scripts/submit_fromfile.sh```
 Submits a SLURM job which runs the following scripts:
 - ```generate_primaries.py``` Generates an lh5 file of either 5000 (hf) or 1500 (lf) photons randomly distributed in a voxel, whose center is read in from the output of ```convert_index_to_space.py``` in Step 2. Repeats for a user-input of randomly selected voxels from the full list.
 - ```make_macro.py``` Creates a macro file which updates the name of the generated primary file and the number of primaries to set for /run/beamOn {# of primaries}
