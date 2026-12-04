@@ -1,0 +1,26 @@
+Bootstrap: docker
+From: docker.io/legendexp/remage:latest
+
+%files
+    pixi.toml /app/pixi.toml
+
+%post
+    # Clone and build your custom remage fork
+    git clone --branch main \
+        https://github.com/ianwang17/remage.git /src/remage
+
+    cmake -S /src/remage -B /src/remage/build \
+        -DCMAKE_PREFIX_PATH=$(geant4-config --prefix) \
+        -DCMAKE_INSTALL_PREFIX=/opt/remage
+
+    make -C /src/remage/build install
+
+    # Install pixi
+    curl -fsSL https://pixi.sh/install.sh | bash
+
+    # Install Python dependencies
+    cd /app && /root/.pixi/bin/pixi install
+
+%environment
+    export PATH=/opt/remage/bin:/root/.pixi/bin:$PATH
+    export LD_LIBRARY_PATH=/opt/remage/lib:$LD_LIBRARY_PATH

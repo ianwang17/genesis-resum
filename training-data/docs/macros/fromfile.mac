@@ -1,0 +1,24 @@
+# Turn on optical physics.
+/RMG/Processes/OpticalPhysics true
+/RMG/Processes/OpticalPhysicsMaxOneWLSPhoton true
+/RMG/Geometry/RegisterDetectorsFromGDML Optical
+/RMG/Geometry/GDMLDisableOverlapCheck true
+/run/initialize
+
+# Output settings
+/RMG/Output/NtuplePerDetector false
+/RMG/Output/Vertex/StorePrimaryParticleInformation false
+/RMG/Output/Vertex/StoreSinglePrecisionEnergy true
+/RMG/Output/Vertex/StoreSinglePrecisionPosition true
+/RMG/Output/Vertex/StorePrimaryMomentum true
+/RMG/Output/Vertex/StoreSinglePrecisionMomentum true
+
+# Use pre-generated primaries file
+/RMG/Generator/Confine FromFile
+/RMG/Generator/Confinement/FromFile/FileName primaries.lh5
+
+/RMG/Generator/Select FromFile
+/RMG/Generator/FromFile/FileName primaries.lh5
+
+# N_VOXELS * N_EVENTS e.g. 50 voxels * 5000 events = 250000
+/run/beamOn 250000

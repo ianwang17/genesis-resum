@@ -1,0 +1,49 @@
+# Turn on optical physics.
+/RMG/Processes/OpticalPhysics true
+/RMG/Processes/OpticalPhysicsMaxOneWLSPhoton true
+
+# Register detectors. Note that we only care about ones which are optically active. The others (scintillator, HPGe, are off).
+/RMG/Geometry/RegisterDetectorsFromGDML Optical
+
+/RMG/Geometry/GDMLDisableOverlapCheck true
+
+/run/initialize
+
+# What we want the output file to save information-wise. 
+/RMG/Output/NtuplePerDetector false
+/RMG/Output/Vertex/StorePrimaryParticleInformation false
+/RMG/Output/Vertex/StoreSinglePrecisionEnergy true
+/RMG/Output/Vertex/StoreSinglePrecisionPosition true
+# Momentum --------------------------------------------------
+/RMG/Output/Vertex/StorePrimaryMomentum true
+/RMG/Output/Vertex/StoreSinglePrecisionMomentum true
+
+# confinement in disk around array
+/RMG/Generator/Confine Volume
+
+/RMG/Generator/Confinement/SamplingMode IntersectPhysicalWithGeometrical
+/RMG/Generator/Confinement/ForceContainmentCheck true
+
+# We want our photons to be generated in the LAr volume. For point generation LF/HF creation sims, this will 
+# change to become a point source. 
+/RMG/Generator/Confinement/Physical/AddVolume liquid_argon_underground
+
+# The actual volume where the map is defined. This volume roughly covers the LAr volume in L200.
+/RMG/Generator/Confinement/Geometrical/AddSolid Box
+/RMG/Generator/Confinement/Geometrical/CenterPositionX 0 m
+/RMG/Generator/Confinement/Geometrical/CenterPositionY 0 m
+/RMG/Generator/Confinement/Geometrical/CenterPositionZ 0 m
+/RMG/Generator/Confinement/Geometrical/Box/XLength 5 mm
+/RMG/Generator/Confinement/Geometrical/Box/YLength 5 mm
+/RMG/Generator/Confinement/Geometrical/Box/ZLength 5 mm
+
+# All the config which determines the type of particle(s) generated. Obviously we want VUV photons.
+/RMG/Generator/Select GPS
+/gps/particle     opticalphoton
+/gps/ene/type     Gauss
+/gps/ene/mono     9.68 eV # 128nm (VUV) LAr scintillation
+/gps/ene/sigma    0.22 eV # gaussian width
+/gps/ang/type     iso
+
+# Determines number of events. HF = 5000, LF = 500 
+/run/beamOn 1500 
